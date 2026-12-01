@@ -1,0 +1,12 @@
+{
+  "categoria": "toner_tinta",
+  "cantidad_unidades": 3,
+  "volumen_l": 7.5,
+  "monto_mxn": 2700.0,
+  "dias_para_requerido": 0,
+  "stock_almacen": 0,
+  "tipo_cliente": "pyme",
+  "zona_cliente": "centro",
+  "es_recurrente": 0,
+  "credito": "contado"
+}

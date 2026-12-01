@@ -1,0 +1,12 @@
+{
+  "categoria": "papel",
+  "cantidad_unidades": 800,
+  "volumen_l": 20000.0,
+  "monto_mxn": 84000.0,
+  "dias_para_requerido": 14,
+  "stock_almacen": 120,
+  "tipo_cliente": "gobierno",
+  "zona_cliente": "periferia",
+  "es_recurrente": 0,
+  "credito": "credito_30"
+}

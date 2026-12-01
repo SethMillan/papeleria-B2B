@@ -1,0 +1,12 @@
+{
+  "categoria": "papel",
+  "cantidad_unidades": 300,
+  "volumen_l": 7500.0,
+  "monto_mxn": 33000.0,
+  "dias_para_requerido": 0,
+  "stock_almacen": 80,
+  "tipo_cliente": "corporativo",
+  "zona_cliente": "centro",
+  "es_recurrente": 0,
+  "credito": "credito_30"
+}

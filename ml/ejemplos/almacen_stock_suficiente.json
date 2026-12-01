@@ -1,0 +1,12 @@
+{
+  "categoria": "escritura",
+  "cantidad_unidades": 40,
+  "volumen_l": 16.0,
+  "monto_mxn": 2200.0,
+  "dias_para_requerido": 1,
+  "stock_almacen": 150,
+  "tipo_cliente": "pyme",
+  "zona_cliente": "centro",
+  "es_recurrente": 0,
+  "credito": "contado"
+}
