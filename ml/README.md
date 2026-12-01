@@ -48,3 +48,84 @@ Con la configuración por defecto quedan así las etiquetas:
 | fabricante | 389 | 3.9 % |
 
 `fabricante` es minoritaria a propósito: solo conviene en compras muy grandes y planeadas.
+
+## Entrenar el modelo
+
+```bash
+python entrenar_arbol.py             # crea modelo_proveedor.joblib
+```
+
+Árbol de decisión (`max_depth=10`, `min_samples_leaf=5`) dentro de un `Pipeline`
+con one-hot para las columnas categóricas. Se evalúa con el 20 % de las órdenes
+apartadas. Resultado con la semilla por defecto:
+
+| Clase | Precisión | Recall | F1 |
+|---|---|---|---|
+| almacen_propio | 0.828 | 0.741 | 0.782 |
+| express_local | 0.900 | 0.853 | 0.876 |
+| fabricante | 0.949 | 0.962 | 0.955 |
+| mayorista | 0.851 | 0.909 | 0.879 |
+| **Exactitud** | | | **85.0 %** |
+
+La confusión más común es entre `almacen_propio` y `mayorista`: el árbol no
+siempre detecta si el stock alcanza para la orden. Por eso las reglas de negocio
+se vuelven a aplicar después del modelo (ver el recomendador): si el modelo
+sugiere un proveedor imposible, se toma el siguiente del ranking.
+
+> Entrenen el modelo con la misma versión de scikit-learn que usará Django
+> (el mismo `.venv`); un `.joblib` cargado con otra versión puede fallar.
+
+## Probar el modelo con un JSON
+
+En `ejemplos/` hay órdenes listas para meter al modelo. Cada archivo tiene los
+10 campos que el modelo necesita; es el mismo formato que después recibirá el
+`POST` de Django.
+
+```json
+{
+  "categoria": "toner_tinta",
+  "cantidad_unidades": 3,
+  "volumen_l": 7.5,
+  "monto_mxn": 2700.0,
+  "dias_para_requerido": 0,
+  "stock_almacen": 0,
+  "tipo_cliente": "pyme",
+  "zona_cliente": "centro",
+  "es_recurrente": 0,
+  "credito": "contado"
+}
+```
+
+Valores válidos para los campos de texto:
+
+- `categoria`: `papel`, `toner_tinta`, `escritura`, `archivo`, `limpieza_cafeteria`, `mobiliario_menor`
+- `tipo_cliente`: `pyme`, `corporativo`, `gobierno`, `escuela`
+- `zona_cliente`: `centro`, `zona_industrial`, `periferia`, `foraneo`
+- `credito`: `contado`, `credito_30`
+- `es_recurrente`: `0` o `1`
+
+```bash
+python probar_modelo.py ejemplos/express_urgente_toner.json   # un archivo
+python probar_modelo.py ejemplos/*.json                       # todos
+```
+
+Un archivo puede tener una sola orden (objeto) o varias (lista de objetos).
+
+| Archivo | Situación | El modelo dice |
+|---|---|---|
+| `almacen_stock_suficiente.json` | 40 cajas de plumas, hay 150 en bodega, para mañana | `almacen_propio` (100 %) |
+| `mayorista_reorden_papel.json` | Reorden mensual de 30 cajas de papel, bodega casi vacía, 7 días | `mayorista` (100 %) |
+| `express_urgente_toner.json` | 3 tóners para hoy, sin stock, en el centro | `express_local` (100 %) |
+| `fabricante_licitacion_gobierno.json` | Licitación de 800 cajas de papel, 14 días | `fabricante` (92 %) |
+| `urgente_300_cajas_papel.json` | 300 cajas de papel para hoy, solo hay 80 | `mayorista` (100 %), nadie puede hoy |
+
+Salida de ejemplo:
+
+```
+ejemplos/fabricante_licitacion_gobierno.json
+  Proveedor: fabricante (confianza 92%)
+  Ranking:   fabricante 0.922 | mayorista 0.078 | almacen_propio 0.000 | express_local 0.000
+```
+
+`probar_modelo.py` muestra solo lo que dice el modelo. Las reglas de negocio
+(que pueden corregirlo) se aplican en el recomendador.
