@@ -1,0 +1,402 @@
+[
+  {
+    "model": "ordenes.cliente",
+    "pk": 1,
+    "fields": {
+      "razon_social": "Despacho Contable Pérez y Asociados",
+      "rfc": "DCP150312AB1",
+      "tipo": "pyme",
+      "zona": "centro",
+      "credito": "contado"
+    }
+  },
+  {
+    "model": "ordenes.cliente",
+    "pk": 2,
+    "fields": {
+      "razon_social": "Corporativo Industrial del Bajío",
+      "rfc": "CIB080920KJ3",
+      "tipo": "corporativo",
+      "zona": "zona_industrial",
+      "credito": "credito_30"
+    }
+  },
+  {
+    "model": "ordenes.cliente",
+    "pk": 3,
+    "fields": {
+      "razon_social": "Secretaría de Educación de Michoacán",
+      "rfc": "SEM850101HG7",
+      "tipo": "gobierno",
+      "zona": "centro",
+      "credito": "credito_30"
+    }
+  },
+  {
+    "model": "ordenes.cliente",
+    "pk": 4,
+    "fields": {
+      "razon_social": "Colegio Valladolid",
+      "rfc": "CVA990615RT2",
+      "tipo": "escuela",
+      "zona": "periferia",
+      "credito": "contado"
+    }
+  },
+  {
+    "model": "ordenes.cliente",
+    "pk": 5,
+    "fields": {
+      "razon_social": "Clínica Dental Sonrisas",
+      "rfc": "CDS170405LM9",
+      "tipo": "pyme",
+      "zona": "periferia",
+      "credito": "contado"
+    }
+  },
+  {
+    "model": "ordenes.cliente",
+    "pk": 6,
+    "fields": {
+      "razon_social": "Logística Morelia Express",
+      "rfc": "LME120228QW4",
+      "tipo": "corporativo",
+      "zona": "zona_industrial",
+      "credito": "credito_30"
+    }
+  },
+  {
+    "model": "ordenes.cliente",
+    "pk": 7,
+    "fields": {
+      "razon_social": "Ayuntamiento de Pátzcuaro",
+      "rfc": "APA850101XZ5",
+      "tipo": "gobierno",
+      "zona": "foraneo",
+      "credito": "credito_30"
+    }
+  },
+  {
+    "model": "ordenes.cliente",
+    "pk": 8,
+    "fields": {
+      "razon_social": "Instituto de Idiomas Uruapan",
+      "rfc": "IIU101110PO8",
+      "tipo": "escuela",
+      "zona": "foraneo",
+      "credito": "contado"
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 1,
+    "fields": {
+      "sku": "PAP-001",
+      "nombre": "Papel bond carta 75 g (caja 5000 hojas)",
+      "categoria": "papel",
+      "unidad": "caja",
+      "precio": "115.00",
+      "volumen_unitario_l": 25.0,
+      "stock": 80
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 2,
+    "fields": {
+      "sku": "PAP-002",
+      "nombre": "Papel bond oficio 75 g (caja 5000 hojas)",
+      "categoria": "papel",
+      "unidad": "caja",
+      "precio": "135.00",
+      "volumen_unitario_l": 28.0,
+      "stock": 25
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 3,
+    "fields": {
+      "sku": "PAP-003",
+      "nombre": "Papel reciclado carta (caja 5000 hojas)",
+      "categoria": "papel",
+      "unidad": "caja",
+      "precio": "98.00",
+      "volumen_unitario_l": 25.0,
+      "stock": 0
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 4,
+    "fields": {
+      "sku": "PAP-004",
+      "nombre": "Hojas opalina carta 225 g (paquete 100)",
+      "categoria": "papel",
+      "unidad": "paquete",
+      "precio": "120.00",
+      "volumen_unitario_l": 1.2,
+      "stock": 40
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 5,
+    "fields": {
+      "sku": "TON-001",
+      "nombre": "Tóner HP 85A negro",
+      "categoria": "toner_tinta",
+      "unidad": "pieza",
+      "precio": "1350.00",
+      "volumen_unitario_l": 2.5,
+      "stock": 12
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 6,
+    "fields": {
+      "sku": "TON-002",
+      "nombre": "Tóner Brother TN-660",
+      "categoria": "toner_tinta",
+      "unidad": "pieza",
+      "precio": "980.00",
+      "volumen_unitario_l": 2.4,
+      "stock": 4
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 7,
+    "fields": {
+      "sku": "TON-003",
+      "nombre": "Cartucho Epson 544 (4 colores)",
+      "categoria": "toner_tinta",
+      "unidad": "paquete",
+      "precio": "640.00",
+      "volumen_unitario_l": 1.0,
+      "stock": 30
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 8,
+    "fields": {
+      "sku": "TON-004",
+      "nombre": "Tóner Samsung MLT-D111S",
+      "categoria": "toner_tinta",
+      "unidad": "pieza",
+      "precio": "890.00",
+      "volumen_unitario_l": 2.2,
+      "stock": 0
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 9,
+    "fields": {
+      "sku": "ESC-001",
+      "nombre": "Plumas BIC punto medio azul (caja 12)",
+      "categoria": "escritura",
+      "unidad": "caja",
+      "precio": "48.00",
+      "volumen_unitario_l": 0.4,
+      "stock": 300
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 10,
+    "fields": {
+      "sku": "ESC-002",
+      "nombre": "Marcatextos Pelikan (paquete 4)",
+      "categoria": "escritura",
+      "unidad": "paquete",
+      "precio": "62.00",
+      "volumen_unitario_l": 0.3,
+      "stock": 120
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 11,
+    "fields": {
+      "sku": "ESC-003",
+      "nombre": "Marcadores para pizarrón Expo (paquete 4)",
+      "categoria": "escritura",
+      "unidad": "paquete",
+      "precio": "115.00",
+      "volumen_unitario_l": 0.4,
+      "stock": 60
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 12,
+    "fields": {
+      "sku": "ESC-004",
+      "nombre": "Lápiz Mirado No. 2 (caja 12)",
+      "categoria": "escritura",
+      "unidad": "caja",
+      "precio": "55.00",
+      "volumen_unitario_l": 0.3,
+      "stock": 10
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 13,
+    "fields": {
+      "sku": "ARC-001",
+      "nombre": "Folder manila carta (paquete 100)",
+      "categoria": "archivo",
+      "unidad": "paquete",
+      "precio": "165.00",
+      "volumen_unitario_l": 3.0,
+      "stock": 70
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 14,
+    "fields": {
+      "sku": "ARC-002",
+      "nombre": "Carpeta de argollas 2\" blanca",
+      "categoria": "archivo",
+      "unidad": "pieza",
+      "precio": "58.00",
+      "volumen_unitario_l": 1.5,
+      "stock": 150
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 15,
+    "fields": {
+      "sku": "ARC-003",
+      "nombre": "Sobre manila oficio (paquete 50)",
+      "categoria": "archivo",
+      "unidad": "paquete",
+      "precio": "95.00",
+      "volumen_unitario_l": 1.0,
+      "stock": 35
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 16,
+    "fields": {
+      "sku": "ARC-004",
+      "nombre": "Caja archivo muerto tamaño oficio",
+      "categoria": "archivo",
+      "unidad": "pieza",
+      "precio": "42.00",
+      "volumen_unitario_l": 1.8,
+      "stock": 200
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 17,
+    "fields": {
+      "sku": "LIM-001",
+      "nombre": "Café molido para oficina 1 kg",
+      "categoria": "limpieza_cafeteria",
+      "unidad": "bolsa",
+      "precio": "210.00",
+      "volumen_unitario_l": 2.0,
+      "stock": 25
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 18,
+    "fields": {
+      "sku": "LIM-002",
+      "nombre": "Papel higiénico institucional (caja 12 rollos)",
+      "categoria": "limpieza_cafeteria",
+      "unidad": "caja",
+      "precio": "420.00",
+      "volumen_unitario_l": 40.0,
+      "stock": 15
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 19,
+    "fields": {
+      "sku": "LIM-003",
+      "nombre": "Vasos desechables 10 oz (paquete 50)",
+      "categoria": "limpieza_cafeteria",
+      "unidad": "paquete",
+      "precio": "45.00",
+      "volumen_unitario_l": 3.0,
+      "stock": 3
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 20,
+    "fields": {
+      "sku": "LIM-004",
+      "nombre": "Gel antibacterial 1 L",
+      "categoria": "limpieza_cafeteria",
+      "unidad": "pieza",
+      "precio": "89.00",
+      "volumen_unitario_l": 1.1,
+      "stock": 60
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 21,
+    "fields": {
+      "sku": "MOB-001",
+      "nombre": "Silla secretarial con brazos",
+      "categoria": "mobiliario_menor",
+      "unidad": "pieza",
+      "precio": "1850.00",
+      "volumen_unitario_l": 90.0,
+      "stock": 6
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 22,
+    "fields": {
+      "sku": "MOB-002",
+      "nombre": "Archivero metálico 2 gavetas",
+      "categoria": "mobiliario_menor",
+      "unidad": "pieza",
+      "precio": "2400.00",
+      "volumen_unitario_l": 120.0,
+      "stock": 2
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 23,
+    "fields": {
+      "sku": "MOB-003",
+      "nombre": "Organizador de escritorio de malla",
+      "categoria": "mobiliario_menor",
+      "unidad": "pieza",
+      "precio": "320.00",
+      "volumen_unitario_l": 4.0,
+      "stock": 20
+    }
+  },
+  {
+    "model": "ordenes.producto",
+    "pk": 24,
+    "fields": {
+      "sku": "MOB-004",
+      "nombre": "Pizarrón blanco 90 x 60 cm",
+      "categoria": "mobiliario_menor",
+      "unidad": "pieza",
+      "precio": "690.00",
+      "volumen_unitario_l": 15.0,
+      "stock": 8
+    }
+  }
+]
