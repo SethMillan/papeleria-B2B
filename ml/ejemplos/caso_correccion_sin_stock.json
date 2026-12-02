@@ -1,0 +1,12 @@
+{
+  "categoria": "limpieza_cafeteria",
+  "cantidad_unidades": 16,
+  "volumen_l": 45.62,
+  "monto_mxn": 3120.35,
+  "dias_para_requerido": 2,
+  "stock_almacen": 3,
+  "tipo_cliente": "escuela",
+  "zona_cliente": "centro",
+  "es_recurrente": 0,
+  "credito": "contado"
+}
