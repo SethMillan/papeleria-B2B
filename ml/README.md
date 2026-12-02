@@ -129,3 +129,65 @@ ejemplos/fabricante_licitacion_gobierno.json
 
 `probar_modelo.py` muestra solo lo que dice el modelo. Las reglas de negocio
 (que pueden corregirlo) se aplican en el recomendador.
+
+## Recomendador (modelo + reglas)
+
+`recomendador.py` junta las dos piezas: pide el ranking al modelo, revisa cada
+proveedor con las reglas de negocio y elige el primero del ranking que sí sea
+posible. Es el módulo que va a usar Django.
+
+```bash
+python recomendador.py ejemplos/caso_correccion_sin_stock.json          # resumen legible
+python recomendador.py ejemplos/caso_correccion_sin_stock.json --json   # respuesta completa
+```
+
+Cada proveedor tiene su propia función de regla en el diccionario `REGLAS`
+(patrón Strategy): agregar un proveedor es agregar una función, sin tocar
+`recomendar()`.
+
+### Respuesta
+
+```json
+{
+  "proveedor": "express_local",
+  "confianza": 0.0,
+  "corregido": true,
+  "proveedor_modelo": "almacen_propio",
+  "con_retraso": false,
+  "explicacion": "El modelo prefería almacen_propio, pero no es posible: solo hay 3 unidades en almacén y se piden 16. Se eligió express_local.",
+  "ranking": [
+    {"proveedor": "almacen_propio", "confianza": 1.0, "posible": false, "motivo": "solo hay 3 unidades en almacén y se piden 16"},
+    {"proveedor": "express_local",  "confianza": 0.0, "posible": true,  "motivo": "volumen chico dentro de la ciudad"},
+    {"proveedor": "fabricante",     "confianza": 0.0, "posible": false, "motivo": "el fabricante solo surte papel y tóner"},
+    {"proveedor": "mayorista",      "confianza": 0.0, "posible": false, "motivo": "el mayorista tarda al menos 3 días"}
+  ]
+}
+```
+
+| Campo | Qué significa |
+|---|---|
+| `proveedor` | Decisión final (después de las reglas). |
+| `confianza` | Probabilidad que el modelo le daba a ese proveedor. |
+| `corregido` | `true` si las reglas cambiaron lo que prefería el modelo. |
+| `proveedor_modelo` | Lo que habría elegido el modelo solo. |
+| `con_retraso` | `true` si ningún proveedor cumple y se surte del mayorista tarde. |
+| `explicacion` | Texto listo para mostrar en la app. |
+| `ranking` | Cada proveedor con su probabilidad, si es posible y por qué. |
+
+### Casos en que las reglas corrigen al modelo
+
+Los dos salen de órdenes reales del 20 % de prueba (34 de 2000 órdenes de prueba
+fueron corregidas por las reglas).
+
+| Archivo | Orden original | El modelo dice | Regla que lo impide | Resultado |
+|---|---|---|---|---|
+| `caso_correccion_sin_stock.json` | ORD-005668: escuela pide 16 productos de limpieza para dentro de 2 días | `almacen_propio` (100 %) | Solo hay 3 en almacén | `express_local` |
+| `caso_correccion_sin_tiempo.json` | ORD-009083: corporativo pide 105 cajas de plumas para mañana | `mayorista` (100 %) | El mayorista tarda 3 días | `almacen_propio` (hay 112) |
+
+En ambos casos la decisión corregida coincide con la etiqueta real del dataset.
+La confianza del proveedor elegido sale en 0 % porque el árbol estaba
+completamente seguro de su primera opción (hoja pura): es justo el tipo de error
+que un modelo no puede ver y las reglas sí.
+
+`urgente_300_cajas_papel.json` muestra el caso extremo: ningún proveedor
+cumple, así que se surte del mayorista con `con_retraso: true`.
